@@ -35,7 +35,7 @@ export function StickyCTA() {
               <WhatsAppIcon />
               Agendar no WhatsApp
             </span>
-            <span className="label text-[11px]">a partir de R$ 50</span>
+            <span className="label whitespace-nowrap text-[11px]">a partir de R$ 50</span>
           </a>
         </motion.div>
       )}

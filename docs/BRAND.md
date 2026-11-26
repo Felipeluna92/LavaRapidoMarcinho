@@ -57,4 +57,4 @@ Nunca pedir à IA: logo, texto, botões ou interface.
 - [ ] Preço de moto (hoje "sob consulta").
 - [ ] Nome final: "Marcinho Estética Automotiva" (site) vs "Marcinho Lava Jato" (Google/Instagram).
 - [ ] Foto do Marcinho para uma seção "Quem faz".
-- [ ] Fotos originais em alta da galeria (algumas vieram de print do Instagram).
+- [x] Galeria usa só as 5 fotos originais enviadas (Pulse, T-Cross, CrossFox, Montana, Fox).

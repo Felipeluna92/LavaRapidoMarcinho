@@ -19,15 +19,8 @@ export const principles = [
 
 export const gallery = [
   { src: "/images/gallery/pulse.jpg", alt: "Fiat Pulse Abarth preto recém-lavado no box, com a parede refletida na pintura e piso amarelo e preto", caption: "Pintura que vira espelho" },
-  { src: "/images/gallery/hex-light.jpg", alt: "SUV prata sob a iluminação hexagonal de LED do box, com o reflexo das luzes no capô", caption: "Inspeção sob a luz" },
-  { src: "/images/gallery/foam.jpg", alt: "Carro coberto de espuma durante a pré-lavagem", caption: "Espuma primeiro" },
-  { src: "/images/gallery/engine-bay.jpg", alt: "Carro branco com capô aberto para lavagem de motor, sobre piso azul do box", caption: "Lavagem de motor" },
   { src: "/images/gallery/tcross.jpg", alt: "SUV cobre com teto preto, lavado e brilhando ao sol na saída do box", caption: "Pronto pra rua" },
-];
-
-export const outOfTheBox = [
-  { src: "/images/gallery/crossfox.jpg", alt: "Hatch amarelo lavado, com rodas e pneus limpos", caption: "Hatch" },
-  { src: "/images/gallery/montana.jpg", alt: "Picape branca lavada na frente do box", caption: "Picape" },
-  { src: "/images/gallery/fox.jpg", alt: "Hatch verde-acinzentado lavado, com reflexo do céu na pintura", caption: "Hatch" },
-  { src: "/images/gallery/moto.jpg", alt: "Moto preta sobre o piso quadriculado do box após a limpeza", caption: "Moto" },
+  { src: "/images/gallery/crossfox.jpg", alt: "Hatch amarelo lavado, com rodas e pneus limpos, brilhando ao sol", caption: "Amarelo de novo" },
+  { src: "/images/gallery/fox.jpg", alt: "Hatch verde-acinzentado lavado, com reflexo do céu na pintura", caption: "Mesmo cuidado" },
+  { src: "/images/gallery/montana.jpg", alt: "Picape branca lavada na frente do box", caption: "Picape também" },
 ];

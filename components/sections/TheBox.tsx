@@ -1,14 +1,14 @@
 import { ClipReveal, Reveal } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
-import { gallery, outOfTheBox } from "@/data/content";
+import { gallery } from "@/data/content";
 
 /* Colagem editorial: posições definidas à mão, não um grid de cards iguais. */
 const placement = [
-  "col-span-12 md:col-span-5 md:row-span-2 aspect-[3/4]",
-  "col-span-7 md:col-span-4 aspect-[4/5] md:mt-20",
-  "col-span-5 md:col-span-3 aspect-[3/4]",
-  "col-span-5 md:col-span-3 aspect-[4/5] md:col-start-10 md:row-start-2 md:mt-6",
-  "col-span-7 md:col-span-4 md:col-start-6 md:row-start-2 aspect-[3/2] md:self-end",
+  "col-span-12 md:col-span-5 md:row-span-2 aspect-[3/4] md:aspect-auto md:h-full",
+  "col-span-12 md:col-span-7 aspect-[3/2]",
+  "col-span-7 md:col-span-4 aspect-[4/3]",
+  "col-span-5 md:col-span-3 aspect-[4/5] md:aspect-auto md:h-full",
+  "col-span-12 md:col-span-8 md:col-start-3 aspect-[16/8] md:mt-10",
 ];
 
 function Shot({ src, alt, caption, n, className }: { src: string; alt: string; caption: string; n: number; className: string }) {
@@ -33,7 +33,7 @@ function Shot({ src, alt, caption, n, className }: { src: string; alt: string; c
 
 export function TheBox() {
   return (
-    <section id="box" aria-labelledby="box-title" className="overflow-hidden py-[var(--space-section)]">
+    <section id="box" aria-labelledby="box-title" className="py-[var(--space-section)]">
       <div className="wrap">
         <div className="grid gap-8 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -62,26 +62,6 @@ export function TheBox() {
         </div>
       </div>
 
-      {/* Faixa "Saiu do box": rolagem lateral com snap */}
-      <div className="mt-24 md:mt-32">
-        <div className="wrap mb-6 flex items-end justify-between gap-6">
-          <h3 className="display text-[clamp(28px,3.4vw,44px)]">
-            Saiu do box <span className="serif-accent text-muted">esta semana</span>
-          </h3>
-          <p className="label hidden text-muted sm:block" aria-hidden="true">Arraste →</p>
-        </div>
-        <ul
-          className="flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] pb-4 [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
-          aria-label="Carros e motos entregues"
-          tabIndex={0}
-        >
-          {outOfTheBox.map((g, i) => (
-            <li key={g.src} className="w-[78vw] shrink-0 snap-start sm:w-[44vw] md:w-[30vw] lg:w-[26vw]">
-              <Shot {...g} n={gallery.length + i + 1} className="aspect-[4/5]" />
-            </li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }
