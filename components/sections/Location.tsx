@@ -7,7 +7,7 @@ export function Location() {
     { k: "Endereço", v: `${site.address.street} — ${site.address.district}`, sub: `${site.address.city}/${site.address.state} · CEP ${site.address.zip}` },
     { k: "Horário", v: site.hours, sub: "Combine pelo WhatsApp antes de vir" },
     { k: "Telefone", v: site.phoneDisplay, sub: "Ligação ou WhatsApp", href: `tel:+55${site.whatsapp.slice(2)}` },
-    { k: "Instagram", v: `@${site.instagram}`, sub: "Antes e depois toda semana", href: `https://www.instagram.com/${site.instagram}/` },
+    { k: "Instagram", v: `@${site.instagram}`, sub: "Fotos dos carros entregues", href: `https://www.instagram.com/${site.instagram}/` },
   ];
 
   return (
