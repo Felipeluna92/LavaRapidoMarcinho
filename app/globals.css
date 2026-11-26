@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* ───────────── Design tokens ───────────── */
+@theme {
+  --color-ink: #0d0e0f;        /* asfalto molhado — fundos escuros, texto forte */
+  --color-ink-2: #17191b;      /* superfície escura */
+  --color-ink-3: #24272a;      /* linhas em fundo escuro */
+  --color-paper: #f1eee6;      /* papel quente — fundo claro principal */
+  --color-paper-2: #e4dfd4;    /* superfície clara */
+  --color-signal: #f5c518;     /* amarelo de box — CTA, luz, destaque */
+  --color-pista: #0e6a43;      /* verde de pista — detalhe raro */
+  --color-muted: #625e57;      /* legendas em fundo claro */
+  --color-fog: #a29e96;        /* legendas em fundo escuro */
+
+  --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Inter Tight", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --container: 1320px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --space-section: clamp(88px, 12vw, 168px);
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-signal);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Tipografia de marca */
+.display {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Faixa de zebra (zebra de pista) — divisor de seção */
+.kerb {
+  height: 10px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-signal) 0 14px,
+    var(--color-ink) 14px 28px
+  );
+}
+
+/* Grão sutil para fundos escuros */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Sublinhado animado */
+.link-u {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s var(--ease-out-quart);
+}
+.link-u:hover,
+.link-u:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Brilho que passa no botão */
+.sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.sheen::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out-quart);
+}
+.sheen:hover::before,
+.sheen:focus-visible::before {
+  transform: translateX(120%);
+}
+
+/* Marquee */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+/* Luz hexagonal "acendendo" */
+@keyframes hex-flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 1; }
+  50% { opacity: 0.55; }
+  52% { opacity: 1; }
+}
+.hex-glow {
+  animation: hex-flicker 7s steps(1) infinite;
+}
+
+/* Reflexo varrendo a lataria */
+@keyframes sweep {
+  from { transform: translateX(-60%) skewX(-18deg); }
+  to { transform: translateX(260%) skewX(-18deg); }
+}
+.sweep {
+  animation: sweep 6.5s var(--ease-out-quart) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
